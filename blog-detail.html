@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post - Glorious Church</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" id="site-brand">
+                <span id="site-name">Glorious Church</span>
+                <span id="site-tagline" class="d-block"></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="navbar-nav-items">
+                    <!-- Navigation items will be loaded dynamically -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Detail Section -->
+    <section class="blog-detail-section py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <!-- Loading State -->
+                    <div id="loading-state" class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post Content -->
+                    <div id="blog-post-content" style="display: none;">
+                        <nav aria-label="breadcrumb" class="mb-4">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                                <li class="breadcrumb-item"><a href="blog.html">Blog</a></li>
+                                <li class="breadcrumb-item active" id="breadcrumb-title">Post</li>
+                            </ol>
+                        </nav>
+
+                        <article class="card shadow-sm">
+                            <div id="blog-image-container"></div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <span class="badge bg-primary">News</span>
+                                    <span class="text-muted ms-2" id="blog-date">
+                                        <i class="bi bi-calendar"></i> 
+                                    </span>
+                                </div>
+                                <h1 class="card-title mb-4" id="blog-title"></h1>
+                                <div class="blog-content" id="blog-content"></div>
+                            </div>
+                        </article>
+
+                        <div class="mt-4">
+                            <a href="blog.html" class="btn btn-primary">
+                                <i class="bi bi-arrow-left"></i> Back to Blog
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="error-state" style="display: none;" class="text-center py-5">
+                        <div class="alert alert-danger">
+                            <h4>Post Not Found</h4>
+                            <p>The blog post you're looking for doesn't exist or has been removed.</p>
+                            <a href="blog.html" class="btn btn-primary">Go to Blog</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 id="footer-site-name">Glorious Church</h5>
+                    <p id="footer-tagline"></p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 Glorious Church. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/blog-detail.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/theme.js"></script>
+</body>
+</html>

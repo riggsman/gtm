@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - The Presbyterian Church In Cameroon</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Glorious Church</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="navbar-nav-items">
+                    <!-- Navigation items will be loaded dynamically -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header bg-primary text-white py-5 mt-5">
+        <div class="container">
+            <h1 class="display-4">Gallery</h1>
+            <p class="lead">Our Church in Pictures</p>
+        </div>
+    </section>
+
+    <!-- Gallery Content -->
+    <section class="gallery-content py-5">
+        <div class="container">
+            <!-- Filter Buttons -->
+            <div class="text-center mb-5">
+                <button class="btn btn-outline-primary active me-2 mb-2" onclick="filterGallery('all')">All</button>
+                <button class="btn btn-outline-primary me-2 mb-2" onclick="filterGallery('events')">Events</button>
+                <button class="btn btn-outline-primary me-2 mb-2" onclick="filterGallery('worship')">Worship</button>
+                <button class="btn btn-outline-primary me-2 mb-2" onclick="filterGallery('community')">Community</button>
+                <button class="btn btn-outline-primary mb-2" onclick="filterGallery('institutions')">Institutions</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="row g-4" id="gallery-container">
+                <div class="col-md-6 col-lg-4 gallery-item" data-category="worship">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://via.placeholder.com/400x300?text=Worship+Service" class="card-img-top" alt="Worship Service">
+                        <div class="card-body">
+                            <h5 class="card-title">Worship Service</h5>
+                            <p class="text-muted">Sunday worship at PC Bamenda Station</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 gallery-item" data-category="events">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://via.placeholder.com/400x300?text=Ordination+Ceremony" class="card-img-top" alt="Ordination Ceremony">
+                        <div class="card-body">
+                            <h5 class="card-title">Ordination Ceremony</h5>
+                            <p class="text-muted">Ordination of 10 Pastors at PC Kumba Town</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 gallery-item" data-category="community">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://via.placeholder.com/400x300?text=Community+Outreach" class="card-img-top" alt="Community Outreach">
+                        <div class="card-body">
+                            <h5 class="card-title">Community Outreach</h5>
+                            <p class="text-muted">Serving the community with love and compassion</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 gallery-item" data-category="events">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://via.placeholder.com/400x300?text=Synod+Meeting" class="card-img-top" alt="Synod Meeting">
+                        <div class="card-body">
+                            <h5 class="card-title">Synod Committee Meeting</h5>
+                            <p class="text-muted">Opening Service of the Synod Committee of Faithful Stewardship</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 gallery-item" data-category="institutions">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://via.placeholder.com/400x300?text=Theological+Seminary" class="card-img-top" alt="Theological Seminary">
+                        <div class="card-body">
+                            <h5 class="card-title">Presbyterian Theological Seminary</h5>
+                            <p class="text-muted">Kumba Seminary - Alumni Conference 2026</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 gallery-item" data-category="worship">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://via.placeholder.com/400x300?text=Prayer+Service" class="card-img-top" alt="Prayer Service">
+                        <div class="card-body">
+                            <h5 class="card-title">Week of Prayer</h5>
+                            <p class="text-muted">Week of Prayer for Christian Unity</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 gallery-item" data-category="community">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://via.placeholder.com/400x300?text=Youth+Program" class="card-img-top" alt="Youth Program">
+                        <div class="card-body">
+                            <h5 class="card-title">Youth Program</h5>
+                            <p class="text-muted">Engaging young people in faith and service</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 gallery-item" data-category="institutions">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://via.placeholder.com/400x300?text=Church+Building" class="card-img-top" alt="Church Building">
+                        <div class="card-body">
+                            <h5 class="card-title">Church Buildings</h5>
+                            <p class="text-muted">Our beautiful places of worship across Cameroon</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 gallery-item" data-category="events">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://via.placeholder.com/400x300?text=Induction+Service" class="card-img-top" alt="Induction Service">
+                        <div class="card-body">
+                            <h5 class="card-title">Induction Service</h5>
+                            <p class="text-muted">Induction of Moderator's Representative NWR</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-envelope"></i> info@pcconline.org</li>
+                        <li><i class="bi bi-telephone"></i> +237 233 322 487</li>
+                        <li><i class="bi bi-geo-alt"></i> Synod Office Buea - South West Region Cameroon P.O Box 19</li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="about.html" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="branches.html" class="text-white text-decoration-none">Branches</a></li>
+                        <li><a href="departments.html" class="text-white text-decoration-none">Departments</a></li>
+                        <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                        <li><a href="gallery.html" class="text-white text-decoration-none">Gallery</a></li>
+                        <li><a href="blog.html" class="text-white text-decoration-none">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <h5>Follow Us</h5>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/PresbyterianChurchinCameroon" class="text-white me-3 fs-4" target="_blank"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3 fs-4" target="_blank"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">Powered By IT Centre PCC Copyright @ 2023</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/gallery.js"></script>
+</body>
+</html>

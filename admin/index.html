@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="admin-page-title">Admin Dashboard - Glorious Church CMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block bg-dark sidebar vh-100 position-fixed">
+                <div class="position-sticky pt-3">
+                    <h4 class="text-white text-center mb-4" id="admin-panel-title">Glorious Church CMS</h4>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link text-white active" href="#" onclick="showSection('dashboard')">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="showSection('blog')">
+                                <i class="bi bi-journal-text"></i> Blog Posts
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="showSection('branches')">
+                                <i class="bi bi-diagram-3"></i> Branches
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="showSection('departments')">
+                                <i class="bi bi-building"></i> Departments
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="showSection('events')">
+                                <i class="bi bi-calendar-event"></i> Events
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="showSection('gallery')">
+                                <i class="bi bi-images"></i> Gallery
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="showSection('contact')" id="contact-nav-link">
+                                <i class="bi bi-envelope"></i> Contact Messages
+                                <span class="badge bg-danger ms-2" id="contact-message-badge" style="display: none;">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="showSection('pages')">
+                                <i class="bi bi-file-text"></i> Pages
+                                <span class="badge bg-warning ms-2" id="unpublished-count-badge" style="display: none;">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="showSection('about')">
+                                <i class="bi bi-info-circle"></i> About Page
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="showSection('navigation')">
+                                <i class="bi bi-list-ul"></i> Navigation
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="showSection('users')">
+                                <i class="bi bi-people"></i> Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#" onclick="showSection('settings')">
+                                <i class="bi bi-gear"></i> Site Settings
+                            </a>
+                        </li>
+                        <li class="nav-item mt-4">
+                            <a class="nav-link text-white" href="#" onclick="logout()">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 mt-4">
+                <!-- Dashboard Section -->
+                <div id="dashboard-section" class="section">
+                    <h2>Dashboard</h2>
+                    <div class="row mt-4">
+                        <div class="col-md-3">
+                            <div class="card bg-primary text-white">
+                                <div class="card-body">
+                                    <h5 class="card-title">Blog Posts</h5>
+                                    <h2 id="blog-count">0</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-success text-white">
+                                <div class="card-body">
+                                    <h5 class="card-title">Branches</h5>
+                                    <h2 id="branches-count">0</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-info text-white">
+                                <div class="card-body">
+                                    <h5 class="card-title">Events</h5>
+                                    <h2 id="events-count">0</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-warning text-white">
+                                <div class="card-body">
+                                    <h5 class="card-title">Gallery Images</h5>
+                                    <h2 id="gallery-count">0</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Section -->
+                <div id="blog-section" class="section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2>Blog Posts</h2>
+                        <button class="btn btn-primary" onclick="showBlogModal()">Add New Post</button>
+                    </div>
+                    <div id="blog-list"></div>
+                </div>
+
+                <!-- Branches Section -->
+                <div id="branches-section" class="section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2>Branches</h2>
+                        <button class="btn btn-primary" onclick="showBranchModal()">Add New Branch</button>
+                    </div>
+                    <div id="branches-list"></div>
+                </div>
+
+                <!-- Departments Section -->
+                <div id="departments-section" class="section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2>Departments</h2>
+                        <button class="btn btn-primary" onclick="showDepartmentModal()">Add New Department</button>
+                    </div>
+                    <div id="departments-list"></div>
+                </div>
+
+                <!-- Events Section -->
+                <div id="events-section" class="section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2>Events</h2>
+                        <button class="btn btn-primary" onclick="showEventModal()">Add New Event</button>
+                    </div>
+                    <div id="events-list"></div>
+                </div>
+
+                <!-- Gallery Section -->
+                <div id="gallery-section" class="section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2>Gallery</h2>
+                        <button class="btn btn-primary" onclick="showGalleryModal()">Upload Image</button>
+                    </div>
+                    <div id="gallery-list" class="row"></div>
+                </div>
+
+                <!-- Contact Section -->
+                <div id="contact-section" class="section" style="display: none;">
+                    <h2>Contact Messages</h2>
+                    <div id="contact-list"></div>
+                </div>
+
+                <!-- Pages Section -->
+                <div id="pages-section" class="section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2>Pages Management</h2>
+                        <button class="btn btn-primary" onclick="showPageModal()">Create New Page</button>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i> Select a page from the dropdown below to edit its content. Use "Save" to save as draft or "Save & Publish" to make it live.
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Select Page</label>
+                        <select class="form-select" id="page-select" onchange="loadSelectedPage()">
+                            <option value="">-- Select a page to edit --</option>
+                            <option value="home">Home</option>
+                            <option value="about">About</option>
+                            <option value="branches">Branches</option>
+                            <option value="departments">Departments</option>
+                            <option value="events">Events</option>
+                            <option value="blog">Blog</option>
+                            <option value="gallery">Gallery</option>
+                            <option value="contact">Contact</option>
+                        </select>
+                    </div>
+                    <div id="page-editor-container"></div>
+                    <div id="unpublished-pages-list" class="mt-4"></div>
+                </div>
+
+                <!-- About Section -->
+                <div id="about-section" class="section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2>About Page Content</h2>
+                        <button class="btn btn-primary" onclick="showAboutModal()">Edit Content</button>
+                    </div>
+                    <div id="about-preview" class="card">
+                        <div class="card-body">
+                            <p class="text-muted">Click "Edit Content" to update the About page information.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Section -->
+                <div id="users-section" class="section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2>User Management</h2>
+                        <button class="btn btn-primary" onclick="showUserModal()" id="create-user-btn">Add New User</button>
+                    </div>
+                    <div id="users-list"></div>
+                </div>
+
+                <!-- Navigation Section -->
+                <div id="navigation-section" class="section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2>Navigation Menu</h2>
+                        <button class="btn btn-primary" onclick="showNavigationModal()">Add Navigation Item</button>
+                    </div>
+                    <div id="navigation-list"></div>
+                </div>
+
+                <!-- Site Settings Section -->
+                <div id="settings-section" class="section" style="display: none;">
+                    <h2>Site Settings</h2>
+                    
+                    <!-- Current Site Name & Tagline Preview -->
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Current Preview</h5>
+                            <p class="text-muted mb-3">This is how your site name and tagline appear in the navbar:</p>
+                            <div class="bg-primary text-white p-4 rounded" id="navbar-preview">
+                                <a href="#" class="navbar-brand text-white text-decoration-none" id="preview-brand" style="display: inline-block;">
+                                    <span id="preview-site-name">Glorious Church</span>
+                                    <br><small class="d-block" id="preview-tagline" style="font-size: 0.7rem; opacity: 0.8;"></small>
+                                </a>
+                            </div>
+                            <div class="mt-3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p class="mb-1"><strong>Current Site Name:</strong> <span id="current-site-name-display" class="text-primary">Glorious Church</span></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p class="mb-1"><strong>Current Tagline:</strong> <span id="current-tagline-display" class="text-muted">Not set</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Site Name/Brand Configuration</h5>
+                            <p class="text-muted">This name appears in the navbar across all pages. Tagline appears below the site name.</p>
+                            <form id="settings-form" onsubmit="saveSiteSettings(event)">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6 class="mt-3 mb-2">Site Name</h6>
+                                        <div class="mb-3">
+                                            <label class="form-label">Text *</label>
+                                            <input type="text" class="form-control" id="site-name" placeholder="Glorious Church" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Font Family</label>
+                                            <select class="form-select" id="site-name-font-family">
+                                                <option value="inherit">Inherit (Default)</option>
+                                                <option value="Arial, sans-serif">Arial</option>
+                                                <option value="Georgia, serif">Georgia</option>
+                                                <option value="'Times New Roman', serif">Times New Roman</option>
+                                                <option value="'Courier New', monospace">Courier New</option>
+                                                <option value="Verdana, sans-serif">Verdana</option>
+                                                <option value="'Helvetica Neue', Helvetica, sans-serif">Helvetica</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Font Size</label>
+                                            <input type="text" class="form-control" id="site-name-font-size" placeholder="1.25rem" value="1.25rem">
+                                            <small class="form-text text-muted">CSS size (e.g., 1.25rem, 20px, 1.5em)</small>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Font Weight</label>
+                                            <select class="form-select" id="site-name-font-weight">
+                                                <option value="normal">Normal</option>
+                                                <option value="bold" selected>Bold</option>
+                                                <option value="bolder">Bolder</option>
+                                                <option value="lighter">Lighter</option>
+                                                <option value="100">100 (Thin)</option>
+                                                <option value="300">300 (Light)</option>
+                                                <option value="400">400 (Regular)</option>
+                                                <option value="500">500 (Medium)</option>
+                                                <option value="600">600 (Semi-bold)</option>
+                                                <option value="700">700 (Bold)</option>
+                                                <option value="800">800 (Extra-bold)</option>
+                                                <option value="900">900 (Black)</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Color</label>
+                                            <input type="text" class="form-control" id="site-name-color" placeholder="inherit" value="inherit">
+                                            <small class="form-text text-muted">CSS color (e.g., #ffffff, rgb(255,255,255), inherit)</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6 class="mt-3 mb-2">Tagline</h6>
+                                        <div class="mb-3">
+                                            <label class="form-label">Text</label>
+                                            <input type="text" class="form-control" id="site-tagline" placeholder="e.g., Grow your faith via our institutions">
+                                            <small class="form-text text-muted">Optional tagline that appears below the site name</small>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Font Family</label>
+                                            <select class="form-select" id="tagline-font-family">
+                                                <option value="inherit">Inherit (Default)</option>
+                                                <option value="Arial, sans-serif">Arial</option>
+                                                <option value="Georgia, serif">Georgia</option>
+                                                <option value="'Times New Roman', serif">Times New Roman</option>
+                                                <option value="'Courier New', monospace">Courier New</option>
+                                                <option value="Verdana, sans-serif">Verdana</option>
+                                                <option value="'Helvetica Neue', Helvetica, sans-serif">Helvetica</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Font Size</label>
+                                            <input type="text" class="form-control" id="tagline-font-size" placeholder="0.7rem" value="0.7rem">
+                                            <small class="form-text text-muted">CSS size (e.g., 0.7rem, 12px, 0.9em)</small>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Font Weight</label>
+                                            <select class="form-select" id="tagline-font-weight">
+                                                <option value="normal" selected>Normal</option>
+                                                <option value="bold">Bold</option>
+                                                <option value="bolder">Bolder</option>
+                                                <option value="lighter">Lighter</option>
+                                                <option value="100">100 (Thin)</option>
+                                                <option value="300">300 (Light)</option>
+                                                <option value="400">400 (Regular)</option>
+                                                <option value="500">500 (Medium)</option>
+                                                <option value="600">600 (Semi-bold)</option>
+                                                <option value="700">700 (Bold)</option>
+                                                <option value="800">800 (Extra-bold)</option>
+                                                <option value="900">900 (Black)</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Color</label>
+                                            <input type="text" class="form-control" id="tagline-color" placeholder="rgba(255,255,255,0.5)" value="rgba(255,255,255,0.5)">
+                                            <small class="form-text text-muted">CSS color (e.g., #ffffff, rgba(255,255,255,0.5))</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                                </div>
+                            </form>
+                            <div id="settings-message" class="mt-3"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Theme Colors Section -->
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Theme Colors</h5>
+                            <p class="text-muted">Customize the color scheme of your website using color pickers. These colors will be applied throughout the site.</p>
+                            <form id="theme-form" onsubmit="saveThemeSettings(event)">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Primary Color</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="color" class="form-control form-control-color" id="theme-primary" value="#0d6efd" title="Primary color">
+                                                <input type="text" class="form-control" id="theme-primary-text" value="#0d6efd" placeholder="#0d6efd">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Secondary Color</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="color" class="form-control form-control-color" id="theme-secondary" value="#6c757d" title="Secondary color">
+                                                <input type="text" class="form-control" id="theme-secondary-text" value="#6c757d" placeholder="#6c757d">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Success Color</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="color" class="form-control form-control-color" id="theme-success" value="#198754" title="Success color">
+                                                <input type="text" class="form-control" id="theme-success-text" value="#198754" placeholder="#198754">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Danger Color</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="color" class="form-control form-control-color" id="theme-danger" value="#dc3545" title="Danger color">
+                                                <input type="text" class="form-control" id="theme-danger-text" value="#dc3545" placeholder="#dc3545">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Warning Color</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="color" class="form-control form-control-color" id="theme-warning" value="#ffc107" title="Warning color">
+                                                <input type="text" class="form-control" id="theme-warning-text" value="#ffc107" placeholder="#ffc107">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Info Color</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="color" class="form-control form-control-color" id="theme-info" value="#0dcaf0" title="Info color">
+                                                <input type="text" class="form-control" id="theme-info-text" value="#0dcaf0" placeholder="#0dcaf0">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Light Color</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="color" class="form-control form-control-color" id="theme-light" value="#f8f9fa" title="Light color">
+                                                <input type="text" class="form-control" id="theme-light-text" value="#f8f9fa" placeholder="#f8f9fa">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Dark Color</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="color" class="form-control form-control-color" id="theme-dark" value="#212529" title="Dark color">
+                                                <input type="text" class="form-control" id="theme-dark-text" value="#212529" placeholder="#212529">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <button type="submit" class="btn btn-primary">Save Theme Colors</button>
+                                </div>
+                            </form>
+                            <div id="theme-message" class="mt-3"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Email Notification Settings -->
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Email Notifications</h5>
+                            <p class="text-muted">Configure email addresses that will receive notifications when new contact messages are submitted. SMTP settings are configured in the backend .env file.</p>
+                            <form id="email-form" onsubmit="saveEmailSettings(event)">
+                                <div class="mb-3">
+                                    <label class="form-label">Admin Email Addresses *</label>
+                                    <input type="text" class="form-control" id="admin-emails" placeholder="admin1@example.com, admin2@example.com" required>
+                                    <small class="form-text text-muted">Comma-separated list of email addresses that will receive notifications</small>
+                                </div>
+                                
+                                <div class="alert alert-info">
+                                    <strong>Note:</strong> SMTP server configuration (server, port, username, password) is managed in the backend .env file. 
+                                    Contact your system administrator to configure SMTP settings.
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <button type="submit" class="btn btn-primary">Save Email Settings</button>
+                                </div>
+                            </form>
+                            <div id="email-message" class="mt-3"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Admin Panel Settings -->
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Admin Panel Settings</h5>
+                            <p class="text-muted">Configure the admin panel title that appears in the sidebar and browser tab.</p>
+                            <form id="admin-panel-form" onsubmit="saveAdminPanelSettings(event)">
+                                <div class="mb-3">
+                                    <label class="form-label">Admin Panel Title *</label>
+                                    <input type="text" class="form-control" id="admin-panel-title-input" placeholder="Glorious Church CMS" required>
+                                    <small class="form-text text-muted">This title appears in the admin panel sidebar and browser tab</small>
+                                </div>
+                                <div class="mt-3">
+                                    <button type="submit" class="btn btn-primary">Save Admin Panel Settings</button>
+                                </div>
+                            </form>
+                            <div id="admin-panel-message" class="mt-3"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Feature Toggles -->
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Feature Management</h5>
+                            <p class="text-muted">Enable or disable features in the admin panel. Disabled features will be hidden from the navigation menu.</p>
+                            <form id="features-form" onsubmit="saveFeatureSettings(event)">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <label class="form-label mb-0">
+                                                    <i class="bi bi-speedometer2"></i> Dashboard
+                                                </label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="feature-dashboard" checked>
+                                                    <label class="form-check-label" for="feature-dashboard">Enabled</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <label class="form-label mb-0">
+                                                    <i class="bi bi-journal-text"></i> Blog Posts
+                                                </label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="feature-blog" checked>
+                                                    <label class="form-check-label" for="feature-blog">Enabled</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <label class="form-label mb-0">
+                                                    <i class="bi bi-diagram-3"></i> Branches
+                                                </label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="feature-branches" checked>
+                                                    <label class="form-check-label" for="feature-branches">Enabled</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <label class="form-label mb-0">
+                                                    <i class="bi bi-building"></i> Departments
+                                                </label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="feature-departments" checked>
+                                                    <label class="form-check-label" for="feature-departments">Enabled</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <label class="form-label mb-0">
+                                                    <i class="bi bi-calendar-event"></i> Events
+                                                </label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="feature-events" checked>
+                                                    <label class="form-check-label" for="feature-events">Enabled</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <label class="form-label mb-0">
+                                                    <i class="bi bi-images"></i> Gallery
+                                                </label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="feature-gallery" checked>
+                                                    <label class="form-check-label" for="feature-gallery">Enabled</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <label class="form-label mb-0">
+                                                    <i class="bi bi-envelope"></i> Contact Messages
+                                                </label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="feature-contact" checked>
+                                                    <label class="form-check-label" for="feature-contact">Enabled</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <label class="form-label mb-0">
+                                                    <i class="bi bi-file-text"></i> Pages
+                                                </label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="feature-pages" checked>
+                                                    <label class="form-check-label" for="feature-pages">Enabled</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <label class="form-label mb-0">
+                                                    <i class="bi bi-info-circle"></i> About Page
+                                                </label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="feature-about" checked>
+                                                    <label class="form-check-label" for="feature-about">Enabled</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <label class="form-label mb-0">
+                                                    <i class="bi bi-list-ul"></i> Navigation
+                                                </label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="feature-navigation" checked>
+                                                    <label class="form-check-label" for="feature-navigation">Enabled</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <label class="form-label mb-0">
+                                                    <i class="bi bi-people"></i> Users
+                                                </label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="feature-users" checked>
+                                                    <label class="form-check-label" for="feature-users">Enabled</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <label class="form-label mb-0">
+                                                    <i class="bi bi-gear"></i> Site Settings
+                                                </label>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="feature-settings" checked>
+                                                    <label class="form-check-label" for="feature-settings">Enabled</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <button type="submit" class="btn btn-primary">Save Feature Settings</button>
+                                </div>
+                            </form>
+                            <div id="features-message" class="mt-3"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hero Section Configuration -->
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Hero Section</h5>
+                            <p class="text-muted">Configure the hero section content on the home page. This is the main banner area visitors see first.</p>
+                            
+                            <!-- Current Hero Content Display -->
+                            <div class="alert alert-info mb-3">
+                                <h6 class="mb-2">Current Hero Content:</h6>
+                                <p class="mb-1"><strong>Title:</strong> <span id="current-hero-title-display" class="text-primary">Loading...</span></p>
+                                <p class="mb-0"><strong>Subtitle:</strong> <span id="current-hero-subtitle-display" class="text-muted">Loading...</span></p>
+                            </div>
+                            
+                            <form id="hero-form" onsubmit="saveHeroSettings(event)" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label class="form-label">Hero Title *</label>
+                                    <textarea class="form-control" id="hero-title" rows="2" placeholder="Welcome To&#10;The Presbyterian Church In Cameroon" required></textarea>
+                                    <small class="form-text text-muted">Main heading text. Use line breaks (Enter) for multiple lines.</small>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Hero Subtitle *</label>
+                                    <textarea class="form-control" id="hero-subtitle" rows="2" placeholder="Grow your faith via our institutions and make a difference in knowing Jesus Christ" required></textarea>
+                                    <small class="form-text text-muted">Subtitle text that appears below the main heading.</small>
+                                </div>
+                                
+                                <!-- Hero Image Upload -->
+                                <div class="mb-3">
+                                    <label class="form-label">Hero Image (Optional)</label>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="hero-image-visible" checked>
+                                        <label class="form-check-label" for="hero-image-visible">
+                                            Show Hero Image
+                                        </label>
+                                    </div>
+                                    <input type="file" class="form-control" id="hero-image" accept="image/*">
+                                    <small class="form-text text-muted">Image displayed in the hero section (right side).</small>
+                                    <div id="hero-image-preview" class="mt-2"></div>
+                                    <div id="current-hero-image" class="mt-2"></div>
+                                </div>
+                                
+                                <!-- Hero Background Image Upload -->
+                                <div class="mb-3">
+                                    <label class="form-label">Hero Background Image (Optional)</label>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="hero-background-image-visible" checked>
+                                        <label class="form-check-label" for="hero-background-image-visible">
+                                            Show Background Image
+                                        </label>
+                                    </div>
+                                    <input type="file" class="form-control" id="hero-background-image" accept="image/*">
+                                    <small class="form-text text-muted">Background image for the entire hero section.</small>
+                                    <div id="hero-background-image-preview" class="mt-2"></div>
+                                    <div id="current-hero-background-image" class="mt-2"></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6 class="mt-3 mb-2">Button 1</h6>
+                                        <div class="mb-3">
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="hero-button1-visible" checked>
+                                                <label class="form-check-label" for="hero-button1-visible">
+                                                    Show Button 1
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Button Text</label>
+                                            <input type="text" class="form-control" id="hero-button1-text" placeholder="Live stream CBS Bamenda">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Button URL</label>
+                                            <input type="url" class="form-control" id="hero-button1-url" placeholder="https://example.com or #">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6 class="mt-3 mb-2">Button 2</h6>
+                                        <div class="mb-3">
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="hero-button2-visible" checked>
+                                                <label class="form-check-label" for="hero-button2-visible">
+                                                    Show Button 2
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Button Text</label>
+                                            <input type="text" class="form-control" id="hero-button2-text" placeholder="Live Stream CBS Buea">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Button URL</label>
+                                            <input type="url" class="form-control" id="hero-button2-url" placeholder="https://example.com or #">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <button type="submit" class="btn btn-primary">Save Hero Section</button>
+                                </div>
+                            </form>
+                            <div id="hero-message" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals will be loaded here -->
+    <div id="modal-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
