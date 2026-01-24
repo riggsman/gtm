@@ -16,9 +16,13 @@ async function loadAboutContent() {
             // No content available
             const container = document.getElementById('about-content-container');
             container.innerHTML = `
-                <div class="alert alert-info">
-                    <h4>About Glorious Church</h4>
-                    <p>Content will be available soon. Please check back later.</p>
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="alert alert-info text-center" role="alert">
+                            <h4>About Glorious Church</h4>
+                            <p>Content will be available soon. Please check back later.</p>
+                        </div>
+                    </div>
                 </div>
             `;
             return;
@@ -29,9 +33,13 @@ async function loadAboutContent() {
         
         if (!page || page.is_published !== 1) {
             container.innerHTML = `
-                <div class="alert alert-info">
-                    <h4>About Glorious Church</h4>
-                    <p>Content will be available soon. Please check back later.</p>
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="alert alert-info text-center" role="alert">
+                            <h4>About Glorious Church</h4>
+                            <p>Content will be available soon. Please check back later.</p>
+                        </div>
+                    </div>
                 </div>
             `;
             return;
@@ -172,18 +180,33 @@ async function loadAboutContent() {
         // Only show "Content will be available soon" if NO sections are visible at all
         if (!html) {
             html = `
-                <div class="alert alert-info">
+                <div class="alert alert-info text-center" role="alert">
                     <h4>About Glorious Church</h4>
                     <p>Content will be available soon. Please check back later.</p>
                 </div>
             `;
         }
         
-        container.innerHTML = html;
+        // Wrap content in a centered column for better readability
+        container.innerHTML = `
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    ${html}
+                </div>
+            </div>
+        `;
     } catch (error) {
         console.error('Error loading about content:', error);
-        document.getElementById('about-content-container').innerHTML = 
-            '<div class="alert alert-danger">Error loading content. Please try again later.</div>';
+        const container = document.getElementById('about-content-container');
+        container.innerHTML = `
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="alert alert-warning text-center" role="alert">
+                        Error loading content. Please refresh the page or check back later.
+                    </div>
+                </div>
+            </div>
+        `;
     }
 }
 

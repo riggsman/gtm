@@ -16,6 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Load feature settings and update navigation visibility
     loadFeatureSettingsOnInit();
     
+    // Initialize edit mode handlers for all forms
+    setTimeout(() => {
+        initializeEditModes();
+    }, 500);
+    
     // Load message count immediately after DOM is ready
     setTimeout(() => {
         updateMessageCount();
@@ -168,11 +173,21 @@ function showBlogModal(post = null) {
                         <div class="modal-body">
                             <div class="mb-3">
                                 <label class="form-label">Title</label>
-                                <input type="text" class="form-control" id="blog-title" value="${post?.title || ''}" required>
+                                <input type="text" class="form-control" id="blog-title" value="${post ? escapeHtml(post.title || '') : ''}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Author</label>
+                                <input type="text" class="form-control" id="blog-author" value="${post && post.author ? escapeHtml(post.author) : ''}" placeholder="e.g., John Doe">
+                                <small class="form-text text-muted">Optional: Author name will be displayed below the title</small>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Content</label>
-                                <textarea class="form-control" id="blog-content" rows="10" required>${post?.content || ''}</textarea>
+                                <textarea class="form-control" id="blog-content" rows="10" required>${post ? escapeHtml(post.content || '') : ''}</textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Category</label>
+                                <input type="text" class="form-control" id="blog-category" value="${post && post.category ? escapeHtml(post.category) : ''}" placeholder="e.g., News, Events, Ministry, Community">
+                                <small class="form-text text-muted">Optional: Categorize this post for better organization</small>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Image</label>
@@ -197,14 +212,16 @@ async function saveBlogPost(event, postId) {
     event.preventDefault();
     
     const title = document.getElementById('blog-title').value;
+    const author = document.getElementById('blog-author').value.trim() || null;
     const content = document.getElementById('blog-content').value;
+    const category = document.getElementById('blog-category').value.trim() || null;
     const imageFile = document.getElementById('blog-image').files[0];
     
     try {
         if (postId) {
-            await blogAPI.update(postId, { title, content }, imageFile);
+            await blogAPI.update(postId, { title, author, content, category }, imageFile);
         } else {
-            await blogAPI.create({ title, content }, imageFile);
+            await blogAPI.create({ title, author, content, category }, imageFile);
         }
         
         bootstrap.Modal.getInstance(document.getElementById('blogModal')).hide();
@@ -218,6 +235,7 @@ async function saveBlogPost(event, postId) {
 async function editBlogPost(id) {
     try {
         const post = await blogAPI.getById(id);
+        console.log('Post data:', post); // Debug: Check if author is in response
         showBlogModal(post);
     } catch (error) {
         alert('Error loading blog post: ' + error.message);
@@ -1106,10 +1124,113 @@ async function deleteNavigationItem(id) {
     }
 }
 
+// Helper function to manage form edit states
+// States: 'view' (hidden/disabled), 'reference' (disabled but visible with values), 'edit' (enabled for editing)
+function setFormMode(formId, buttonId, mode) {
+    const form = document.getElementById(formId);
+    const button = form ? form.querySelector('button[type="submit"]') : (buttonId ? document.getElementById(buttonId) : null);
+    
+    if (!form || !button) return;
+    
+    // Get all form inputs (excluding buttons and checkboxes/radios which should always be visible)
+    const inputs = form.querySelectorAll('input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]), textarea, select');
+    const checkboxes = form.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+    
+    if (mode === 'view') {
+        // Hide form inputs, show only button
+        inputs.forEach(input => {
+            input.style.display = 'none';
+            input.disabled = true;
+            input.readOnly = true;
+        });
+        // Keep checkboxes visible but disabled
+        checkboxes.forEach(cb => {
+            cb.disabled = true;
+        });
+        button.textContent = 'Edit';
+        button.classList.remove('btn-primary');
+        button.classList.add('btn-secondary');
+    } else if (mode === 'reference') {
+        // Show inputs but disabled - display current values for reference
+        inputs.forEach(input => {
+            input.style.display = '';
+            input.disabled = true;
+            input.readOnly = true;
+            // Add visual indicator that these are reference values
+            input.classList.add('bg-light');
+        });
+        checkboxes.forEach(cb => {
+            cb.disabled = true;
+        });
+        button.textContent = 'Enable Editing';
+        button.classList.remove('btn-secondary', 'btn-primary');
+        button.classList.add('btn-info');
+    } else if (mode === 'edit') {
+        // Enable editing
+        inputs.forEach(input => {
+            input.style.display = '';
+            input.disabled = false;
+            input.readOnly = false;
+            input.classList.remove('bg-light');
+        });
+        checkboxes.forEach(cb => {
+            cb.disabled = false;
+        });
+        button.textContent = 'Save';
+        button.classList.remove('btn-secondary', 'btn-info');
+        button.classList.add('btn-primary');
+    }
+}
+
+// Legacy function for backward compatibility - maps to new system
+function toggleEditMode(formId, buttonId, isEditing) {
+    // If isEditing is true, go to 'edit' mode, otherwise go to 'reference' mode
+    setFormMode(formId, buttonId, isEditing ? 'edit' : 'reference');
+}
+
+// Initialize edit mode handlers for all forms
+function initializeEditModes() {
+    const forms = [
+        'settings-form', 'theme-form', 'email-form', 'social-form', 
+        'quick-links-form', 'contact-form', 'admin-panel-form', 
+        'features-form', 'hero-form'
+    ];
+    
+    forms.forEach(formId => {
+        const form = document.getElementById(formId);
+        if (form) {
+            const button = form.querySelector('button[type="submit"]');
+            if (button) {
+                // Add click handler for multi-step edit process
+                button.addEventListener('click', function(e) {
+                    const buttonText = this.textContent.trim();
+                    
+                    if (buttonText === 'Edit') {
+                        // Step 1: Click "Edit" -> Show values in reference mode (disabled)
+                        e.preventDefault();
+                        setFormMode(formId, '', 'reference');
+                    } else if (buttonText === 'Enable Editing') {
+                        // Step 2: Click "Enable Editing" -> Enable inputs for editing
+                        e.preventDefault();
+                        setFormMode(formId, '', 'edit');
+                    } else if (buttonText.includes('Save')) {
+                        // Step 3: Click "Save" -> Form submits normally
+                        // Don't prevent default - let form submit
+                    }
+                });
+            }
+        }
+    });
+}
+
 // Site Settings Management
 async function loadSiteSettings() {
     try {
         const settings = await settingsAPI.get();
+        
+        // Set form to reference mode initially (disabled but showing values)
+        setTimeout(() => setFormMode('settings-form', '', 'reference'), 100);
+        
         // Site Name
         document.getElementById('site-name').value = settings.site_name || 'Glorious Church';
         document.getElementById('site-name-font-family').value = settings.site_name_font_family || 'inherit';
@@ -1139,6 +1260,16 @@ async function loadSiteSettings() {
         // Load hero section settings
         loadHeroSettings(settings);
         loadEmailSettings(settings);
+        
+        // Load contact settings
+        loadContactSettings(settings);
+        
+        // Load social settings
+        loadSocialSettings(settings);
+        
+        // Load quick links settings
+        loadQuickLinksSettings(settings);
+        
         loadAdminPanelSettings(settings);
         
         // Load feature flags
@@ -1297,6 +1428,8 @@ function updateNavbarPreviewFromForm() {
 
 // Load theme settings
 function loadThemeSettings(settings) {
+    // Set form to reference mode initially
+    setTimeout(() => setFormMode('theme-form', '', 'reference'), 100);
     // Set theme color values
     const themeColors = [
         { id: 'theme-primary', textId: 'theme-primary-text', value: settings.theme_primary || '#0d6efd' },
@@ -1365,6 +1498,7 @@ function loadHeroSettings(settings) {
     if (currentSubtitleDisplay) {
         currentSubtitleDisplay.textContent = settings.hero_subtitle || 'Grow your faith via our institutions and make a difference in knowing Jesus Christ';
     }
+    setTimeout(() => setFormMode('hero-form', '', 'reference'), 100);
     
     // Load form values
     document.getElementById('hero-title').value = settings.hero_title || 'Welcome To\nThe Presbyterian Church In Cameroon';
@@ -1522,6 +1656,9 @@ async function saveHeroSettings(event) {
         document.getElementById('current-hero-title-display').textContent = data.hero_title || '';
         document.getElementById('current-hero-subtitle-display').textContent = data.hero_subtitle || '';
         
+        // Set form back to reference mode after save
+        setFormMode('hero-form', '', 'reference');
+        
         // Reload settings to update image previews
         setTimeout(() => {
             loadSiteSettings();
@@ -1608,6 +1745,10 @@ async function saveThemeSettings(event) {
         }
         
         messageDiv.innerHTML = '<div class="alert alert-success">Theme colors saved successfully! Changes will be visible on the frontend.</div>';
+        
+        // Set form back to reference mode after save
+        setFormMode('theme-form', '', 'reference');
+        
         setTimeout(() => {
             messageDiv.innerHTML = '';
         }, 3000);
@@ -1676,6 +1817,9 @@ async function saveSiteSettings(event) {
         // Update preview
         updateNavbarPreviewFromForm();
         
+        // Set form back to reference mode after save (showing updated values)
+        setFormMode('settings-form', '', 'reference');
+        
         setTimeout(() => {
             loadSiteSettings();
         }, 1000);
@@ -1687,6 +1831,94 @@ async function saveSiteSettings(event) {
 // Load email settings
 function loadEmailSettings(settings) {
     document.getElementById('admin-emails').value = settings.admin_emails || '';
+    setTimeout(() => setFormMode('email-form', '', 'reference'), 100);
+}
+
+// Load contact settings
+function loadContactSettings(settings) {
+    document.getElementById('contact-section-visible').checked = settings.contact_section_visible === 1;
+    document.getElementById('contact-email').value = settings.contact_email || '';
+    document.getElementById('contact-phone').value = settings.contact_phone || '';
+    document.getElementById('contact-address').value = settings.contact_address || '';
+    document.getElementById('contact-office-hours').value = settings.contact_office_hours || '';
+    setTimeout(() => setFormMode('contact-form', '', 'reference'), 100);
+}
+
+// Load social settings
+function loadSocialSettings(settings) {
+    document.getElementById('social-section-visible').checked = settings.social_section_visible === 1;
+    document.getElementById('social-facebook').value = settings.social_facebook_url || '';
+    document.getElementById('social-twitter').value = settings.social_twitter_url || '';
+    document.getElementById('social-instagram').value = settings.social_instagram_url || '';
+    document.getElementById('social-youtube').value = settings.social_youtube_url || '';
+    document.getElementById('social-linkedin').value = settings.social_linkedin_url || '';
+    setTimeout(() => setFormMode('social-form', '', 'reference'), 100);
+}
+
+// Load quick links settings
+async function loadQuickLinksSettings(settings) {
+    document.getElementById('quick-links-section-visible').checked = settings.quick_links_section_visible === 1;
+    
+    // Load available pages
+    try {
+        const pages = await pagesAPI.getAll(false);
+        const selectedPages = settings.quick_links_pages ? JSON.parse(settings.quick_links_pages) : [];
+        
+        const pagesList = document.getElementById('quick-links-pages-list');
+        pagesList.innerHTML = '';
+        
+        // Standard pages that are always available
+        const standardPages = [
+            { page_name: 'index', title: 'Home', url: 'index.html' },
+            { page_name: 'about', title: 'About', url: 'about.html' },
+            { page_name: 'branches', title: 'Branches', url: 'branches.html' },
+            { page_name: 'departments', title: 'Departments', url: 'departments.html' },
+            { page_name: 'contact', title: 'Contact', url: 'contact.html' },
+            { page_name: 'gallery', title: 'Gallery', url: 'gallery.html' },
+            { page_name: 'blog', title: 'Blog', url: 'blog.html' },
+            { page_name: 'events', title: 'Events', url: 'events.html' }
+        ];
+        
+        // Add standard pages
+        standardPages.forEach(page => {
+            const isChecked = selectedPages.includes(page.page_name);
+            const div = document.createElement('div');
+            div.className = 'form-check';
+            div.innerHTML = `
+                <input class="form-check-input" type="checkbox" value="${page.page_name}" id="quick-link-${page.page_name}" ${isChecked ? 'checked' : ''}>
+                <label class="form-check-label" for="quick-link-${page.page_name}">
+                    ${page.title}
+                </label>
+            `;
+            pagesList.appendChild(div);
+        });
+        
+        // Add custom pages
+        if (pages && pages.length > 0) {
+            const customPages = pages.filter(p => p.is_published === 1 && !standardPages.find(sp => sp.page_name === p.page_name));
+            if (customPages.length > 0) {
+                const hr = document.createElement('hr');
+                pagesList.appendChild(hr);
+                
+                customPages.forEach(page => {
+                    const isChecked = selectedPages.includes(page.page_name);
+                    const div = document.createElement('div');
+                    div.className = 'form-check';
+                    div.innerHTML = `
+                        <input class="form-check-input" type="checkbox" value="${page.page_name}" id="quick-link-${page.page_name}" ${isChecked ? 'checked' : ''}>
+                        <label class="form-check-label" for="quick-link-${page.page_name}">
+                            ${page.title || page.page_name}
+                        </label>
+                    `;
+                    pagesList.appendChild(div);
+                });
+            }
+        }
+        setTimeout(() => setFormMode('quick-links-form', '', 'reference'), 100);
+    } catch (error) {
+        console.error('Error loading pages for quick links:', error);
+        document.getElementById('quick-links-pages-list').innerHTML = '<div class="text-danger">Error loading pages</div>';
+    }
 }
 
 // Save email settings
@@ -1715,12 +1947,154 @@ async function saveEmailSettings(event) {
         }
         
         messageDiv.innerHTML = '<div class="alert alert-success">Email settings saved successfully!</div>';
+        
+        // Set form back to reference mode after save
+        setFormMode('email-form', '', 'reference');
+        
         setTimeout(() => {
             loadSiteSettings();
             messageDiv.innerHTML = '';
         }, 2000);
     } catch (error) {
         messageDiv.innerHTML = '<div class="alert alert-danger">Error saving email settings: ' + error.message + '</div>';
+    }
+}
+
+// Save social settings
+async function saveSocialSettings(event) {
+    event.preventDefault();
+    
+    const formData = new FormData();
+    formData.append('social_section_visible', document.getElementById('social-section-visible').checked ? '1' : '0');
+    formData.append('social_facebook_url', document.getElementById('social-facebook').value.trim() || '');
+    formData.append('social_twitter_url', document.getElementById('social-twitter').value.trim() || '');
+    formData.append('social_instagram_url', document.getElementById('social-instagram').value.trim() || '');
+    formData.append('social_youtube_url', document.getElementById('social-youtube').value.trim() || '');
+    formData.append('social_linkedin_url', document.getElementById('social-linkedin').value.trim() || '');
+    
+    const messageDiv = document.getElementById('social-message');
+    
+    try {
+        const token = localStorage.getItem('auth_token');
+        const API_BASE_URL = 'http://localhost:8000/api';
+        const response = await fetch(`${API_BASE_URL}/settings`, {
+            method: 'PUT',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            },
+            body: formData
+        });
+        
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.detail || 'Failed to save social settings');
+        }
+        
+        messageDiv.innerHTML = '<div class="alert alert-success">Social links saved successfully!</div>';
+        
+        // Set form back to reference mode after save
+        setFormMode('social-form', '', 'reference');
+        
+        setTimeout(() => {
+            loadSiteSettings();
+            messageDiv.innerHTML = '';
+        }, 1500);
+    } catch (error) {
+        messageDiv.innerHTML = '<div class="alert alert-danger">Error saving social settings: ' + error.message + '</div>';
+    }
+}
+
+// Save quick links settings
+async function saveQuickLinksSettings(event) {
+    event.preventDefault();
+    
+    const checkedBoxes = document.querySelectorAll('#quick-links-pages-list input[type="checkbox"]:checked');
+    const selectedPages = Array.from(checkedBoxes).map(cb => cb.value);
+    
+    const formData = new FormData();
+    const isVisible = document.getElementById('quick-links-section-visible').checked;
+    formData.append('quick_links_section_visible', isVisible ? '1' : '0');
+    formData.append('quick_links_pages', JSON.stringify(selectedPages));
+    
+    // Debug log
+    console.log('Saving quick links:', {
+        visible: isVisible,
+        visibleValue: isVisible ? '1' : '0',
+        selectedPages: selectedPages
+    });
+    
+    const messageDiv = document.getElementById('quick-links-message');
+    
+    try {
+        const token = localStorage.getItem('auth_token');
+        const API_BASE_URL = 'http://localhost:8000/api';
+        const response = await fetch(`${API_BASE_URL}/settings`, {
+            method: 'PUT',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            },
+            body: formData
+        });
+        
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.detail || 'Failed to save quick links settings');
+        }
+        
+        messageDiv.innerHTML = '<div class="alert alert-success">Quick links saved successfully!</div>';
+        
+        // Set form back to reference mode after save
+        setFormMode('quick-links-form', '', 'reference');
+        
+        setTimeout(() => {
+            loadSiteSettings();
+            messageDiv.innerHTML = '';
+        }, 1500);
+    } catch (error) {
+        messageDiv.innerHTML = '<div class="alert alert-danger">Error saving quick links settings: ' + error.message + '</div>';
+    }
+}
+
+// Save contact settings
+async function saveContactSettings(event) {
+    event.preventDefault();
+    
+    const formData = new FormData();
+    formData.append('contact_section_visible', document.getElementById('contact-section-visible').checked ? '1' : '0');
+    formData.append('contact_email', document.getElementById('contact-email').value.trim() || '');
+    formData.append('contact_phone', document.getElementById('contact-phone').value.trim() || '');
+    formData.append('contact_address', document.getElementById('contact-address').value.trim() || '');
+    formData.append('contact_office_hours', document.getElementById('contact-office-hours').value.trim() || '');
+    
+    const messageDiv = document.getElementById('contact-message');
+    
+    try {
+        const token = localStorage.getItem('auth_token');
+        const API_BASE_URL = 'http://localhost:8000/api';
+        const response = await fetch(`${API_BASE_URL}/settings`, {
+            method: 'PUT',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            },
+            body: formData
+        });
+        
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.detail || 'Failed to save contact settings');
+        }
+        
+        messageDiv.innerHTML = '<div class="alert alert-success">Contact information saved successfully!</div>';
+        
+        // Set form back to reference mode after save
+        setFormMode('contact-form', '', 'reference');
+        
+        setTimeout(() => {
+            loadSiteSettings();
+            messageDiv.innerHTML = '';
+        }, 1500);
+    } catch (error) {
+        messageDiv.innerHTML = '<div class="alert alert-danger">Error saving contact settings: ' + error.message + '</div>';
     }
 }
 
@@ -1741,6 +2115,7 @@ function loadAdminPanelSettings(settings) {
         input.value = settings.admin_panel_title || 'Glorious Church CMS';
     }
     updateAdminPanelTitle(settings.admin_panel_title || 'Glorious Church CMS');
+    setTimeout(() => setFormMode('admin-panel-form', '', 'reference'), 100);
 }
 
 // Update admin panel title in UI
@@ -1784,6 +2159,9 @@ async function saveAdminPanelSettings(event) {
         const data = await response.json();
         messageDiv.innerHTML = '<div class="alert alert-success">Admin panel settings saved successfully!</div>';
         
+        // Set form back to reference mode after save
+        setFormMode('admin-panel-form', '', 'reference');
+        
         // Update title immediately
         updateAdminPanelTitle(data.admin_panel_title || 'Glorious Church CMS');
         
@@ -1814,6 +2192,7 @@ function loadFeatureSettings(settings) {
     
     // Update navigation visibility based on feature flags
     updateNavigationVisibility(settings);
+    setTimeout(() => setFormMode('features-form', '', 'reference'), 100);
 }
 
 // Update navigation visibility based on feature flags
@@ -1880,6 +2259,9 @@ async function saveFeatureSettings(event) {
         
         const data = await response.json();
         messageDiv.innerHTML = '<div class="alert alert-success">Feature settings saved successfully! Navigation menu updated.</div>';
+        
+        // Set form back to reference mode after save
+        setFormMode('features-form', '', 'reference');
         
         // Update navigation visibility
         updateNavigationVisibility(data);
@@ -2015,7 +2397,7 @@ function formatDate(dateString) {
 
 function logout() {
     if (confirm('Are you sure you want to logout?')) {
-        authAPI.logout();
+        authAPI.logologout();
     }
 }
 

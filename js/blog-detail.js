@@ -41,6 +41,34 @@ function displayBlogPost(post) {
     document.getElementById('breadcrumb-title').textContent = post.title;
     document.title = `${post.title} - Glorious Church`;
     
+    // Set author (if available)
+    const titleElement = document.getElementById('blog-title');
+    let authorElement = document.getElementById('blog-author');
+    if (post.author) {
+        if (!authorElement) {
+            authorElement = document.createElement('p');
+            authorElement.id = 'blog-author';
+            authorElement.className = 'text-muted mb-3';
+            titleElement.insertAdjacentElement('afterend', authorElement);
+        }
+        authorElement.innerHTML = `<i class="bi bi-person"></i> ${escapeHtml(post.author)}`;
+        authorElement.style.display = 'block';
+    } else if (authorElement) {
+        authorElement.style.display = 'none';
+    }
+    
+    // Set category badge
+    const categoryBadge = document.querySelector('.card-body .badge');
+    if (categoryBadge) {
+        if (post.category) {
+            categoryBadge.textContent = escapeHtml(post.category);
+            categoryBadge.style.display = 'inline-block';
+        } else {
+            categoryBadge.textContent = 'News';
+            categoryBadge.style.display = 'inline-block';
+        }
+    }
+    
     // Set date
     const dateElement = document.getElementById('blog-date');
     dateElement.innerHTML = `<i class="bi bi-calendar"></i> ${formatDate(post.created_at)}`;

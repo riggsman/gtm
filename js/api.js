@@ -106,7 +106,7 @@ const authAPI = {
     },
     logout: () => {
         removeAuthToken();
-        window.location.href = 'admin/login.html';
+        window.location.href = '/';
     }
 };
 
@@ -205,6 +205,12 @@ const blogAPI = {
         const formData = new FormData();
         formData.append('title', post.title);
         formData.append('content', post.content);
+        if (post.author) {
+            formData.append('author', post.author);
+        }
+        if (post.category) {
+            formData.append('category', post.category);
+        }
         if (imageFile) {
             formData.append('image', imageFile);
         }
@@ -229,6 +235,12 @@ const blogAPI = {
         const formData = new FormData();
         formData.append('title', post.title);
         formData.append('content', post.content);
+        if (post.author !== undefined) {
+            formData.append('author', post.author || '');
+        }
+        if (post.category !== undefined) {
+            formData.append('category', post.category || '');
+        }
         if (imageFile) {
             formData.append('image', imageFile);
         }

@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="admin-page-title">Admin Dashboard - Glorious Church CMS</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../bootstrap/font/bootstrap-icons.css">
 </head>
 <body>
     <div class="container-fluid">
@@ -365,7 +365,7 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                                    <button type="submit" class="btn btn-secondary">Edit</button>
                                 </div>
                             </form>
                             <div id="settings-message" class="mt-3"></div>
@@ -441,7 +441,7 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <button type="submit" class="btn btn-primary">Save Theme Colors</button>
+                                    <button type="submit" class="btn btn-secondary">Edit</button>
                                 </div>
                             </form>
                             <div id="theme-message" class="mt-3"></div>
@@ -466,10 +466,139 @@
                                 </div>
                                 
                                 <div class="mt-3">
-                                    <button type="submit" class="btn btn-primary">Save Email Settings</button>
+                                    <button type="submit" class="btn btn-secondary">Edit</button>
                                 </div>
                             </form>
                             <div id="email-message" class="mt-3"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media Links Settings -->
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Social Media Links</h5>
+                            <p class="text-muted">Configure social media links that appear in the footer. Leave fields empty to hide them.</p>
+                            <form id="social-form" onsubmit="saveSocialSettings(event)">
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="social-section-visible" checked>
+                                        <label class="form-check-label" for="social-section-visible">
+                                            Show Social Links Section in Footer
+                                        </label>
+                                        <small class="form-text text-muted d-block">When enabled, the social links section will appear in the footer if at least one social link is filled.</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Facebook URL</label>
+                                    <input type="url" class="form-control" id="social-facebook" placeholder="https://www.facebook.com/yourpage">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Twitter URL</label>
+                                    <input type="url" class="form-control" id="social-twitter" placeholder="https://twitter.com/yourhandle">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Instagram URL</label>
+                                    <input type="url" class="form-control" id="social-instagram" placeholder="https://www.instagram.com/yourhandle">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">YouTube URL</label>
+                                    <input type="url" class="form-control" id="social-youtube" placeholder="https://www.youtube.com/channel/yourchannel">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">LinkedIn URL</label>
+                                    <input type="url" class="form-control" id="social-linkedin" placeholder="https://www.linkedin.com/company/yourcompany">
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <button type="submit" class="btn btn-secondary">Edit</button>
+                                </div>
+                            </form>
+                            <div id="social-message" class="mt-3"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Links Settings -->
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Quick Links</h5>
+                            <p class="text-muted">Select which pages should appear in the Quick Links section of the footer.</p>
+                            <form id="quick-links-form" onsubmit="saveQuickLinksSettings(event)">
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="quick-links-section-visible" checked>
+                                        <label class="form-check-label" for="quick-links-section-visible">
+                                            Show Quick Links Section in Footer
+                                        </label>
+                                        <small class="form-text text-muted d-block">When enabled, the quick links section will appear in the footer if at least one page is selected.</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Select Pages to Display</label>
+                                    <div id="quick-links-pages-list" class="border rounded p-3" style="max-height: 300px; overflow-y: auto;">
+                                        <div class="text-muted">Loading pages...</div>
+                                    </div>
+                                    <small class="form-text text-muted">Check the pages you want to appear in the Quick Links section</small>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <button type="submit" class="btn btn-secondary">Edit</button>
+                                </div>
+                            </form>
+                            <div id="quick-links-message" class="mt-3"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Information Settings -->
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Contact Information</h5>
+                            <p class="text-muted">Configure contact information that appears in the footer and contact page. Leave fields empty to hide them.</p>
+                            <form id="contact-form" onsubmit="saveContactSettings(event)">
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="contact-section-visible" checked>
+                                        <label class="form-check-label" for="contact-section-visible">
+                                            Show Contact Section in Footer
+                                        </label>
+                                        <small class="form-text text-muted d-block">When enabled, the contact section will appear in the footer if at least one contact field is filled.</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="contact-email" placeholder="info@example.com">
+                                    <small class="form-text text-muted">Email address for contact inquiries</small>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="text" class="form-control" id="contact-phone" placeholder="+237 233 322 487">
+                                    <small class="form-text text-muted">Phone number with country code (e.g., +237 233 322 487)</small>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Address</label>
+                                    <textarea class="form-control" id="contact-address" rows="3" placeholder="Synod Office Buea&#10;South West Region Cameroon&#10;P.O Box 19"></textarea>
+                                    <small class="form-text text-muted">Physical address (each line will appear on a new line)</small>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Office Hours</label>
+                                    <textarea class="form-control" id="contact-office-hours" rows="3" placeholder="Monday - Friday: 8:00 AM - 5:00 PM&#10;Saturday: 9:00 AM - 1:00 PM&#10;Sunday: Closed (Worship Services)"></textarea>
+                                    <small class="form-text text-muted">Office hours information (each line will appear on a new line)</small>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <button type="submit" class="btn btn-secondary">Edit</button>
+                                </div>
+                            </form>
+                            <div id="contact-message" class="mt-3"></div>
                         </div>
                     </div>
                     
@@ -485,7 +614,7 @@
                                     <small class="form-text text-muted">This title appears in the admin panel sidebar and browser tab</small>
                                 </div>
                                 <div class="mt-3">
-                                    <button type="submit" class="btn btn-primary">Save Admin Panel Settings</button>
+                                    <button type="submit" class="btn btn-secondary">Edit</button>
                                 </div>
                             </form>
                             <div id="admin-panel-message" class="mt-3"></div>
@@ -637,7 +766,7 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <button type="submit" class="btn btn-primary">Save Feature Settings</button>
+                                    <button type="submit" class="btn btn-secondary">Edit</button>
                                 </div>
                             </form>
                             <div id="features-message" class="mt-3"></div>
@@ -739,7 +868,7 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <button type="submit" class="btn btn-primary">Save Hero Section</button>
+                                    <button type="submit" class="btn btn-secondary">Edit</button>
                                 </div>
                             </form>
                             <div id="hero-message" class="mt-3"></div>
@@ -753,7 +882,7 @@
     <!-- Modals will be loaded here -->
     <div id="modal-container"></div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
     <script src="../js/api.js"></script>
     <script src="admin.js"></script>
 </body>

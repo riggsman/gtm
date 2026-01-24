@@ -5,15 +5,22 @@ async function loadBranches() {
         const container = document.getElementById('branches-container');
         
         if (!branches || branches.length === 0) {
-            container.innerHTML = '<div class="col-12"><p class="text-center text-muted">No branches found.</p></div>';
+            container.innerHTML = `
+                <div class="col-12">
+                    <div class="alert alert-info text-center" role="alert">
+                        No branches available at this time. Please check back later.
+                    </div>
+                </div>
+            `;
             return;
         }
         
         container.innerHTML = branches.map(branch => `
             <div class="col-md-6 col-lg-4">
                 <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">${escapeHtml(branch.name)}</h5>
+                    <div class="card-body text-center">
+                        <i class="bi bi-diagram-3 text-primary fs-1 mb-3"></i>
+                        <h5 class="card-title">${escapeHtml(branch.name)}</h5>
                         <p class="text-muted"><i class="bi bi-geo-alt"></i> ${escapeHtml(branch.location)}</p>
                         ${branch.description ? `<p class="card-text">${escapeHtml(branch.description)}</p>` : ''}
                     </div>
@@ -22,8 +29,14 @@ async function loadBranches() {
         `).join('');
     } catch (error) {
         console.error('Error loading branches:', error);
-        document.getElementById('branches-container').innerHTML = 
-            '<div class="col-12"><p class="text-center text-danger">Error loading branches. Please try again later.</p></div>';
+        const container = document.getElementById('branches-container');
+        container.innerHTML = `
+            <div class="col-12">
+                <div class="alert alert-warning text-center" role="alert">
+                    Error loading branches. Please refresh the page or check back later.
+                </div>
+            </div>
+        `;
     }
 }
 

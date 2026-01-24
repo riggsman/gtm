@@ -6,6 +6,11 @@ body {
     padding-top: 76px; /* Account for fixed navbar */
 }
 
+/* Adjust spacing after navbar */
+.navbar + * {
+    margin-top: 0;
+}
+
 /* Navigation Styles */
 .navbar-brand {
     font-weight: bold;
@@ -31,7 +36,17 @@ body {
 
 /* Page Header */
 .page-header {
-    margin-top: 76px;
+    margin-top: 0; /* Body padding-top already accounts for fixed navbar */
+}
+
+/* Adjust spacing after navbar - ensure first content starts right after navbar */
+.hero-section {
+    margin-top: 0; /* No extra margin needed since body has padding-top */
+}
+
+/* Adjust spacing after page header section - reduce gap */
+.page-header + section {
+    margin-top: 0;
 }
 
 /* Card Styles */

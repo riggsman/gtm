@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery - The Presbyterian Church In Cameroon</title>
     <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="bootstrap/font/bootstrap-icons.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -138,31 +138,28 @@
     <footer class="bg-dark text-white py-5">
         <div class="container">
             <div class="row g-4">
-                <div class="col-md-6 col-lg-4">
+                <div class="col-md-6 col-lg-4" data-contact-section style="display: none;">
                     <h5>Contact Info</h5>
                     <ul class="list-unstyled">
-                        <li><i class="bi bi-envelope"></i> info@pcconline.org</li>
-                        <li><i class="bi bi-telephone"></i> +237 233 322 487</li>
-                        <li><i class="bi bi-geo-alt"></i> Synod Office Buea - South West Region Cameroon P.O Box 19</li>
+                        <li data-contact-item="email" style="display: none;"><i class="bi bi-envelope"></i> <span data-contact="email"></span></li>
+                        <li data-contact-item="phone" style="display: none;"><i class="bi bi-telephone"></i> <span data-contact="phone"></span></li>
+                        <li data-contact-item="address" style="display: none;"><i class="bi bi-geo-alt"></i> <span data-contact="address"></span></li>
                     </ul>
                 </div>
-                <div class="col-md-6 col-lg-4">
+                <div class="col-md-6 col-lg-4" data-quick-links-section style="display: none;">
                     <h5>Quick Links</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
-                        <li><a href="about.html" class="text-white text-decoration-none">About</a></li>
-                        <li><a href="branches.html" class="text-white text-decoration-none">Branches</a></li>
-                        <li><a href="departments.html" class="text-white text-decoration-none">Departments</a></li>
-                        <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
-                        <li><a href="gallery.html" class="text-white text-decoration-none">Gallery</a></li>
-                        <li><a href="blog.html" class="text-white text-decoration-none">Blog</a></li>
+                    <ul class="list-unstyled" data-quick-links-list>
+                        <!-- Quick links will be loaded dynamically -->
                     </ul>
                 </div>
-                <div class="col-md-6 col-lg-4">
+                <div class="col-md-6 col-lg-4" data-social-section style="display: none;">
                     <h5>Follow Us</h5>
                     <div class="social-links">
-                        <a href="https://www.facebook.com/PresbyterianChurchinCameroon" class="text-white me-3 fs-4" target="_blank"><i class="bi bi-facebook"></i></a>
-                        <a href="#" class="text-white me-3 fs-4" target="_blank"><i class="bi bi-twitter"></i></a>
+                        <a href="#" data-social="facebook" class="text-white me-3 fs-4" target="_blank" style="display: none;"><i class="bi bi-facebook"></i></a>
+                        <a href="#" data-social="twitter" class="text-white me-3 fs-4" target="_blank" style="display: none;"><i class="bi bi-twitter"></i></a>
+                        <a href="#" data-social="instagram" class="text-white me-3 fs-4" target="_blank" style="display: none;"><i class="bi bi-instagram"></i></a>
+                        <a href="#" data-social="youtube" class="text-white me-3 fs-4" target="_blank" style="display: none;"><i class="bi bi-youtube"></i></a>
+                        <a href="#" data-social="linkedin" class="text-white me-3 fs-4" target="_blank" style="display: none;"><i class="bi bi-linkedin"></i></a>
                     </div>
                 </div>
             </div>
@@ -176,10 +173,13 @@
     </footer>
 
     <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/api.js"></script>
     <script src="js/theme.js"></script>
     <script src="js/navigation.js"></script>
+    <script src="js/social-links.js"></script>
+    <script src="js/quick-links.js"></script>
+    <script src="js/contact-info.js"></script>
     <script src="js/gallery.js"></script>
 </body>
 </html>
